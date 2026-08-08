@@ -1,0 +1,137 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* animated cosmic gradient */
+
+body{
+background:linear-gradient(
+270deg,
+#000000,
+#220033,
+#3a001f,
+#001f33,
+#000000
+);
+
+background-size:800% 800%;
+animation:backgroundMove 14s ease infinite;
+}
+
+@keyframes backgroundMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* splash container */
+
+.splash{
+text-align:center;
+padding:20px;
+}
+
+/* glowing title */
+
+h1{
+font-size:9vw;
+letter-spacing:3px;
+animation:titleGlow 4s linear infinite;
+}
+
+/* glowing color animation */
+
+@keyframes titleGlow{
+
+0%{
+color:#ff004c;
+text-shadow:0 0 20px #ff004c,0 0 40px #ff004c;
+}
+
+25%{
+color:#ffd000;
+text-shadow:0 0 20px #ffd000,0 0 40px #ffd000;
+}
+
+50%{
+color:#00eaff;
+text-shadow:0 0 20px #00eaff,0 0 40px #00eaff;
+}
+
+75%{
+color:#9b00ff;
+text-shadow:0 0 20px #9b00ff,0 0 40px #9b00ff;
+}
+
+100%{
+color:#ff004c;
+text-shadow:0 0 20px #ff004c,0 0 40px #ff004c;
+}
+
+}
+
+/* subtitle */
+
+.subtitle{
+margin-top:15px;
+font-size:3.5vw;
+opacity:0.75;
+max-width:90%;
+margin-left:auto;
+margin-right:auto;
+line-height:1.6;
+}
+
+/* floating particles */
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+
+background:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+
+background-size:60px 60px;
+
+opacity:0.15;
+
+animation:particlesMove 40s linear infinite;
+}
+
+@keyframes particlesMove{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-500px);
+}
+
+}

@@ -1,0 +1,341 @@
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Body */
+
+body{
+background:linear-gradient(270deg,#000000,#1a001f,#260033,#001933,#000000);
+background-size:600% 600%;
+animation:backgroundMove 16s ease infinite;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* Animated background */
+
+@keyframes backgroundMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* Subtle particle overlay */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+
+background:
+radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+
+background-size:60px 60px;
+opacity:0.07;
+
+animation:particleMove 40s linear infinite;
+
+pointer-events:none;
+}
+
+@keyframes particleMove{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-600px);
+}
+
+}
+
+/* Header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 25px;
+
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(10px);
+
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* Logo */
+
+.logo{
+font-size:22px;
+letter-spacing:2px;
+
+animation:logoGlow 4s linear infinite;
+}
+
+@keyframes logoGlow{
+
+0%{
+color:#ff004c;
+text-shadow:0 0 10px #ff004c;
+}
+
+25%{
+color:#ffd000;
+text-shadow:0 0 10px #ffd000;
+}
+
+50%{
+color:#00eaff;
+text-shadow:0 0 10px #00eaff;
+}
+
+75%{
+color:#9b00ff;
+text-shadow:0 0 10px #9b00ff;
+}
+
+100%{
+color:#ff004c;
+text-shadow:0 0 10px #ff004c;
+}
+
+}
+
+/* Search button */
+
+.searchBtn{
+text-decoration:none;
+color:white;
+
+background:rgba(255,255,255,0.1);
+
+padding:10px 16px;
+
+border-radius:25px;
+
+font-size:14px;
+
+transition:0.3s;
+}
+
+.searchBtn:hover{
+background:#ff004c;
+transform:scale(1.08);
+}
+
+/* About Section */
+
+.about{
+padding:50px 25px;
+max-width:900px;
+margin:auto;
+}
+
+.about h2{
+font-size:30px;
+margin-bottom:25px;
+
+border-left:4px solid #ff004c;
+padding-left:10px;
+}
+
+.about p{
+line-height:1.7;
+margin-bottom:18px;
+font-size:16px;
+color:#e5e5e5;
+}
+
+/* Category section */
+
+.categories{
+padding:40px 25px;
+max-width:1200px;
+margin:auto;
+}
+
+.categories h2{
+font-size:30px;
+margin-bottom:35px;
+
+border-left:4px solid #ffd000;
+padding-left:10px;
+}
+
+/* Grid layout */
+
+.grid{
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+}
+
+/* Card style */
+
+.card{
+text-decoration:none;
+color:white;
+
+background:rgba(255,255,255,0.05);
+
+padding:22px;
+
+border-radius:12px;
+
+transition:0.35s;
+
+border:1px solid rgba(255,255,255,0.08);
+
+position:relative;
+
+overflow:hidden;
+}
+
+/* Card glow hover */
+
+.card:hover{
+
+transform:translateY(-6px);
+
+box-shadow:
+0 0 10px rgba(255,0,76,0.4),
+0 0 25px rgba(255,0,76,0.2);
+
+border:1px solid rgba(255,0,76,0.5);
+}
+
+/* Card shine effect */
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:-100%;
+left:-100%;
+
+width:200%;
+height:200%;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.25),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:0.6s;
+}
+
+.card:hover::before{
+top:0;
+left:0;
+}
+
+/* Card title */
+
+.card h3{
+margin-bottom:10px;
+font-size:20px;
+}
+
+/* Card text */
+
+.card p{
+font-size:14px;
+line-height:1.5;
+color:#dddddd;
+}
+
+/* Footer */
+
+footer{
+margin-top:60px;
+padding:25px;
+
+text-align:center;
+
+background:rgba(0,0,0,0.45);
+
+border-top:1px solid rgba(255,255,255,0.08);
+
+font-size:14px;
+
+color:#cfcfcf;
+}
+
+/* Mobile adjustments */
+
+@media(max-width:768px){
+
+.logo{
+font-size:18px;
+}
+
+.searchBtn{
+font-size:13px;
+padding:8px 14px;
+}
+
+.about h2{
+font-size:24px;
+}
+
+.categories h2{
+font-size:24px;
+}
+
+.card{
+padding:18px;
+}
+
+}
+
+/* Extra small phones */
+
+@media(max-width:480px){
+
+.about{
+padding:35px 20px;
+}
+
+.categories{
+padding:30px 20px;
+}
+
+.about p{
+font-size:15px;
+}
+
+.card h3{
+font-size:18px;
+}
+
+}
